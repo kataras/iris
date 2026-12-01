@@ -20,7 +20,7 @@ require (
 	github.com/kataras/neffos v0.0.25
 	github.com/kataras/pg v1.0.17
 	github.com/kataras/sitemap v0.0.6
-	github.com/klauspost/compress v1.20.4
+	github.com/klauspost/compress v1.20.5
 	github.com/microcosm-cc/bluemonday v1.0.27
 	github.com/pquerna/otp v1.5.0
 	github.com/redis/go-redis/v9 v9.23.0
