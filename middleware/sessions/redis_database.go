@@ -111,8 +111,12 @@ func (db *redisDatabase[T]) Commit(ctx *context.Context, session *Session[T]) er
 }
 
 func (db *redisDatabase[T]) commit(ctx *context.Context, key string, session *Session[T]) error {
-	if session.Options.MaxAge < 0 {
+	if session.Options.MaxAge <= 0 {
 		// delete the session record entirely.
+		//
+		// Zero too: the cookie of such a session is written with no value, so
+		// no request can name the record again, and a SET with a zero
+		// expiration is a SET with none. The record would stay for good.
 		return db.client.Del(ctx, key).Err()
 	}
 

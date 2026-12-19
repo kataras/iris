@@ -19,6 +19,10 @@ Developers are not forced to upgrade if they don't really need it. Upgrade whene
 
 **How to upgrade**: Open your command-line and execute this command: `go get github.com/kataras/iris/v14@latest` and `go mod tidy`.
 
+# Next
+
+- Fixed `sessions.NewRedisDatabase` storing a record that never expires when `Options.MaxAge` is 0. The cookie of such a session is written with no value, so no later request can read its record, but the commit sent `SET` with no expiry. An application that built its options as a zero `sessions.Options{}` instead of `sessions.NewOptions` left one key in Redis for every request, and a handler that set `Options.MaxAge = 0` on a stored session wrote its record again with no TTL. A `MaxAge` of 0 now deletes the record, as a negative one does. `NewPostgresDatabase` was not affected: its row is written already expired and the cleanup removes it.
+
 # Fri, 13 November 2026 | v14.0.1
 
 Fixes and additions since v14.0.0, most of them from reports in the issue tracker. An entry that came from an issue links it.
