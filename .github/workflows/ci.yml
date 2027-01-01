@@ -78,7 +78,7 @@ jobs:
     # v2.14 moved to x/tools 0.50, which reads it. v2.15 is the current line.
     # Bump this pin whenever a Go patch release breaks the Lint job the same way.
     - name: golangci-lint
-      uses: golangci/golangci-lint-action@v9
+      uses: golangci/golangci-lint-action@v10
       with:
         version: v2.15
 
